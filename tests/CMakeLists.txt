@@ -28,6 +28,10 @@ set(CMAKE_CXX_STANDARD 20)
 
 enable_testing()
 
+if(BUILD_TESTS)
+    find_package(GTest REQUIRED)
+endif()
+
 add_library(nvcv_test_main Main.cpp)
 target_link_libraries(nvcv_test_main
     PUBLIC
