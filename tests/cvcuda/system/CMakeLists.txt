@@ -126,29 +126,17 @@ nvcv_add_test(cvcuda_test_system_smoke cvcuda cpp)
 # Include C++20-requiring tests and libcuosd tests only if compiler supports them properly
 if(NOT (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 11.0))
     list(APPEND CVCUDA_TEST_SOURCES ${CVCUDA_TEST_SOURCES_CPP20})
-    list(APPEND CVCUDA_TEST_SOURCES ${CVCUDA_TEST_SOURCES_CUOSD})
 endif()
 
 # Build cvcuda_test_system (works with GCC-10+ but with reduced test coverage for GCC-10)
 add_executable(cvcuda_test_system ${CVCUDA_TEST_SOURCES})
 
-# Link against libcuosd only for GCC-11+ (needed for OSD tests)
-if(NOT (CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 11.0))
-    target_link_libraries(cvcuda_test_system
-        PUBLIC
-            cvcuda
-            nvcv_test_common_system
-            cuosd
-    )
-else()
-    # GCC-10: Build without libcuosd, excluding OSD and C++20 NTTP tests
-    target_link_libraries(cvcuda_test_system
-        PUBLIC
-            cvcuda
-            nvcv_test_common_system
-    )
-    message(STATUS "GCC-${CMAKE_CXX_COMPILER_VERSION}: Building cvcuda_test_system without libcuosd. OSD tests and C++20 NTTP tests excluded.")
-endif()
+# cuOSD not available from the GitHub archive tarball (Git LFS file)
+target_link_libraries(cvcuda_test_system
+    PUBLIC
+        cvcuda
+        nvcv_test_common_system
+)
 
 nvcv_add_test(cvcuda_test_system cvcuda cpp)
 
