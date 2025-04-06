@@ -17,12 +17,8 @@
 # Utilities used in unit and system tests. They don't
 # call the public API functions.
 
-set(OPENSSL_USE_STATIC_LIBS TRUE)
 find_package(OpenSSL COMPONENTS Crypto REQUIRED)
 
-# on some distros (e.g CentOS 7) we need to add libz when
-# linking against static libcrypto
-set(ZLIB_USE_STATIC_LIBS TRUE)
 find_package(ZLIB REQUIRED)
 
 add_library(nvcv_test_common STATIC
