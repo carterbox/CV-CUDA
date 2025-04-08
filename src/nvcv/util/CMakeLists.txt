@@ -141,6 +141,10 @@ if(ENABLE_COMPAT_OLD_GLIBC)
     # Moreover using the normal linker on Ubuntu 18.04 results in
     # linking errors.
 
+    find_library(LIBDL_STUB dl REQUIRED)
+    find_library(LIBRT_STUB rt REQUIRED)
+    find_library(LIBPTHREAD_STUB pthread REQUIRED)
+
     target_link_options(nvcv_util_compat
         PUBLIC
             -static-libstdc++
@@ -149,9 +153,9 @@ if(ENABLE_COMPAT_OLD_GLIBC)
             -Wl,-u__cxa_thread_atexit_impl
             ${linkcompat}
             -Wl,--push-state,--no-as-needed
-            ${CMAKE_CURRENT_SOURCE_DIR}/stubs/libdl-2.17_stub.so
-            ${CMAKE_CURRENT_SOURCE_DIR}/stubs/librt-2.17_stub.so
-            ${CMAKE_CURRENT_SOURCE_DIR}/stubs/libpthread-2.17_stub.so
+            ${LIBDL_STUB}
+            ${LIBRT_STUB}
+            ${LIBPTHREAD_STUB}
             -Wl,--pop-state
     )
 else()
