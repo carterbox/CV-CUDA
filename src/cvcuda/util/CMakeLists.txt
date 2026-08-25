@@ -24,6 +24,6 @@ add_library(cvcuda_util STATIC
 target_link_libraries(cvcuda_util
     PUBLIC
         nvcv_util
-        CUDA::cudart_static
+        CUDA::cudart
         -lrt
 )

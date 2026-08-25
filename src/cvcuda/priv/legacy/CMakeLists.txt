@@ -110,7 +110,7 @@ add_library(cvcuda_legacy STATIC
 
 target_link_libraries(cvcuda_legacy
     PUBLIC
-        CUDA::cudart_static
+        CUDA::cudart
         nvcv_types
         nvcv_util
         cvcuda_headers

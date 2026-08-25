@@ -33,6 +33,6 @@ target_link_libraries(cvcuda_python_common
         nvcv_types
         nvcv_util
         cvcuda
-        CUDA::cudart_static
+        CUDA::cudart
         pybind11::pybind11
 )

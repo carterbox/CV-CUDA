@@ -36,7 +36,7 @@ target_link_libraries(nvcv_test_main
         nvcv_util_compat
     PRIVATE
         nvcv_types
-        CUDA::cudart_static
+        CUDA::cudart
         -lrt
 )
 

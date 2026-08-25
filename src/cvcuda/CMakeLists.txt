@@ -99,7 +99,7 @@ add_library(cvcuda SHARED
 
 target_link_libraries(cvcuda
     PUBLIC
-        CUDA::cudart_static
+        CUDA::cudart
         nvcv_types
         -lrt
     PRIVATE

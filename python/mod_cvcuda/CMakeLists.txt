@@ -149,7 +149,7 @@ target_include_directories(cvcuda_module_python
 
 target_link_libraries(cvcuda_module_python
     PRIVATE
-        CUDA::cudart_static
+        CUDA::cudart
         nvcv_types
         nvcv_util_compat
         cvcuda
